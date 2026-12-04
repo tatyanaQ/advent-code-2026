@@ -22,9 +22,21 @@ function trimValues(array) {
   return array.map((value) => value.trim());
 }
 
+function chunk(array, size) {
+  const arrayCopy = [...array];
+  const result = [];
+
+  while (arrayCopy.length) {
+    result.push(arrayCopy.splice(0, size));
+  }
+
+  return result;
+}
+
 module.exports = {
   readFile,
   arraySum,
   arrayMultiplication,
   trimValues,
+  chunk,
 };
